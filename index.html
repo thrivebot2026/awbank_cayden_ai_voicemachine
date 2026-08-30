@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A W Bank | Voice Bot (CAYDEN)</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-blur"></div>
+    
+    <nav class="navbar">
+        <div class="logo">A W BANK.</div>
+        <div class="nav-links">
+            <a href="#" class="active">CAYDEN Voice Assistant</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="page-header">
+            <div class="avatar-container" id="bot-avatar">
+                <div class="pulse-ring"></div>
+                <div class="avatar-initial">C</div>
+            </div>
+            <h1>CAYDEN.</h1>
+            <p>Automated Voice Interface & Prompt Controller</p>
+            <div id="status-indicator" class="status-indicator idle">
+                <span class="dot"></span>
+                <span class="status-text">Ready to speak</span>
+            </div>
+        </header>
+
+        <div class="dashboard">
+            <!-- Left Column: Predefined Prompts -->
+            <section class="panel glass-panel prompts-section">
+                <h2>Predefined Prompts</h2>
+                <div class="prompts-grid" id="prompts-grid">
+                    <!-- Prompts injected via JS -->
+                </div>
+            </section>
+
+            <!-- Right Column: Dynamic & Custom -->
+            <section class="controls-section">
+                
+                <div class="panel glass-panel dynamic-panel">
+                    <h2>Dynamic Prompts</h2>
+                    <p class="subtitle">Fill in the values and click to speak.</p>
+                    
+                    <div class="dynamic-prompt-card" id="balance-prompt">
+                        <label>Your account balance is <span class="highlight-bracket">( )</span> dollars</label>
+                        <div class="input-row">
+                            <input type="number" id="balance-input" placeholder="e.g. 1500" class="premium-input">
+                            <button class="speak-btn primary-btn" data-type="balance">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Speak
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel glass-panel custom-panel">
+                    <h2>Custom Message</h2>
+                    <p class="subtitle">Type anything for CAYDEN to say.</p>
+                    <textarea id="custom-text" class="premium-textarea" placeholder="Type your custom message here..." rows="4"></textarea>
+                    <button id="speak-custom-btn" class="speak-btn primary-btn full-width">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Speak Message
+                    </button>
+                </div>
+
+                <div class="panel glass-panel settings-panel">
+                    <h2>Voice Settings</h2>
+                    <div class="setting-group">
+                        <label for="voice-select">Selected Voice Engine</label>
+                        <select id="voice-select" class="premium-input">
+                            <option value="">Loading voices...</option>
+                        </select>
+                        <small class="help-text">Select a voice and adjust the pitch to make it sound more youthful.</small>
+                    </div>
+                    <div class="setting-group" style="margin-top: 1.5rem;">
+                        <label for="voice-pitch">Pitch (Youthfulness)</label>
+                        <div style="display: flex; gap: 1rem; align-items: center;">
+                            <input type="range" id="voice-pitch" min="0.5" max="2" step="0.1" value="0.5" style="flex: 1;">
+                            <span id="pitch-val" style="width: 30px; text-align: right; font-weight: 500;">0.5</span>
+                        </div>
+                    </div>
+                    <div class="setting-group" style="margin-top: 1rem;">
+                        <label for="voice-rate">Speed</label>
+                        <div style="display: flex; gap: 1rem; align-items: center;">
+                            <input type="range" id="voice-rate" min="0.5" max="2" step="0.1" value="1.1" style="flex: 1;">
+                            <span id="rate-val" style="width: 30px; text-align: right; font-weight: 500;">1.1</span>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
